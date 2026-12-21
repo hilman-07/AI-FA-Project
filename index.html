@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glutton Buster</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+    <h1>Glutton Buster</h1>
+    <p>AI-Powered Meal Planning and Grocery Assistant</p>
+</header>
+
+<nav class="sidebar" aria-label="Main navigation">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#recipes">Recipe Discovery</a>
+    <a href="#planner">Meal Planner</a>
+    <a href="#diary">Food Diary</a>
+    <a href="#preferences">Preferences</a>
+    <a href="#inventory">Ingredient Inventory</a>
+</nav>
+
+<main class="main-content">
+    <section id="dashboard">
+        <h2>Dashboard</h2>
+        <p>Welcome to Glutton Buster!</p>
+    </section>
+
+
+    <section id="inventory">
+        <h2>Ingredient Inventory</h2>
+        <p>Keep track of the ingredients you already have.</p>
+
+        <form id="inventory-form">
+            <label for="ingredient-name">Ingredient:</label>
+            <input type="text" id="ingredient-name"
+                   placeholder="e.g. Carrots" required>
+
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity"
+                   min="0.01" step="any" required>
+
+            <label for="unit">Unit:</label>
+            <select id="unit">
+                <option value="g">Grams (g)</option>
+                <option value="ml">Millilitres (ml)</option>
+                <option value="pieces">Pieces</option>
+            </select>
+
+            <label for="expiry-date">Expiry Date:</label>
+            <input type="date" id="expiry-date">
+
+            <button type="button" id="add-ingredient">
+                Add Ingredient
+            </button>
+        </form>
+
+        <h3>My Ingredients</h3>
+        <p id="inventory-empty">No ingredients added yet.</p>
+        <ul id="inventory-list"></ul>
+    </section>
+
+
+    <section id="recipes">
+        <h2>Recipe Discovery</h2>
+        <p>Discover meals from our recipe collection.</p>
+    </section>
+
+
+    <section id="planner">
+        <h2>Meal Planner</h2>
+        <p>Get AI-powered meal recommendations based on your ingredients.</p>
+
+        <form id="meal-planner-form">
+            <label for="ingredients">Available Ingredients:</label>
+            <textarea
+                    id="ingredients"
+                    name="ingredients"
+                    rows="4"
+                    placeholder="e.g. Rice, eggs, carrots, chicken"
+                    required
+            ></textarea>
+
+            <button type="button">Generate Meal Plan</button>
+        </form>
+
+        <div id="meal-results" aria-live="polite">
+            <h3>Your Meal Recommendations</h3>
+            <p>Your personalised meal suggestions will appear here.</p>
+        </div>
+
+    </section>
+
+
+    <section id="diary">
+        <h2>Food Diary</h2>
+        <p>Track your meals and nutritional intake.</p>
+    </section>
+
+    <section id="preferences">
+        <h2>Preferences</h2>
+        <p>Manage your dietary preferences.</p>
+    </section>
+</main>
+
+<dialog id="edit-dialog">
+    <form id="edit-form">
+        <h2>Edit Ingredient</h2>
+
+        <p id="edit-name"></p>
+
+        <label for="edit-quantity">Quantity:</label>
+        <input
+                type="number"
+                id="edit-quantity"
+                min="0.01"
+                step="any"
+                required
+        >
+
+        <label for="edit-expiry">Expiry Date:</label>
+        <input
+                type="date"
+                id="edit-expiry"
+        >
+
+        <button type="button" id="cancel-edit">
+            Cancel
+        </button>
+
+        <button type="submit">
+            Save Changes
+        </button>
+    </form>
+</dialog>
+
+</body>
+</html>
