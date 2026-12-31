@@ -37,6 +37,51 @@ function saveInventory() {
 
 // Display ingredients
 function displayInventory() {
+
+
+    /* ==================================
+       DEMO MEAL GENERATOR
+       ================================== */
+
+    const generateMealPlanButton = document.getElementById("generate-meal-plan");
+    const mealPlannerForm = document.getElementById("meal-planner-form");
+    const mealResults = document.getElementById("meal-results");
+
+    generateMealPlanButton.addEventListener("click", function () {
+
+        // Check that the user has entered ingredients.
+        if (!mealPlannerForm.reportValidity()) {
+            return;
+        }
+
+        // Temporary sample recommendation.
+        mealResults.innerHTML = `
+        <h3>Demo Meal Recommendation</h3>
+
+        <h4>Egg Fried Rice</h4>
+
+        <p>
+            A simple meal featuring cooked rice,
+            eggs and vegetables.
+        </p>
+
+        <p><strong>Example ingredients:</strong></p>
+        <ul>
+            <li>Cooked rice</li>
+            <li>Eggs</li>
+            <li>Carrots</li>
+            <li>Cooking oil</li>
+            <li>Seasoning</li>
+        </ul>
+
+        <p><em>
+            Demo only: This is a fixed example.
+            It does not yet analyse your ingredients,
+            dietary restrictions or inventory.
+        </em></p>
+    `;
+    });
+
     inventoryList.innerHTML = "";
 
     inventory.forEach(function (ingredient, index) {
