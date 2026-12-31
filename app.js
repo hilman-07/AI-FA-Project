@@ -45,9 +45,43 @@ function displayInventory() {
         item.textContent =
             `${ingredient.name} - ${ingredient.quantity} ${ingredient.unit}`;
 
+
         if (ingredient.expiry) {
             item.textContent += ` (Expiry: ${ingredient.expiry})`;
+
+            const [year, month, day] = ingredient.expiry.split("-").map(Number);
+
+            const today = new Date();
+            const todayDate = Date.UTC(
+                today.getFullYear(),
+                today.getMonth(),
+                today.getDate()
+            );
+
+            const expiryDate = Date.UTC(year, month - 1, day);
+            const daysLeft = Math.round(
+                (expiryDate - todayDate) / (1000 * 60 * 60 * 24)
+            );
+
+            const badge = document.createElement("span");
+            badge.classList.add("badge");
+
+            if (daysLeft < 0) {
+                badge.textContent = "Past expiry date";
+                badge.classList.add("expired");
+            } else if (daysLeft <= 3) {
+                badge.textContent = daysLeft === 0
+                    ? "Expires today"
+                    : `Expires in ${daysLeft} day(s)`;
+                badge.classList.add("soon");
+            } else {
+                badge.textContent = `${daysLeft} days left`;
+                badge.classList.add("fresh");
+            }
+
+            item.appendChild(badge);
         }
+
 
         // Edit button
         const editButton = document.createElement("button");
